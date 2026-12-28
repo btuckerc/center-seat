@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
+import { productDescription, productUrl } from "./lib/product";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,26 +25,25 @@ export async function generateMetadata(): Promise<Metadata> {
     (host.startsWith("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
   const title = "CenterSeat — Find the seat worth booking";
-  const description =
-    "Search every matching movie screening, compare live inventory, and get one explainable best-seat recommendation.";
-
   return {
     title,
-    description,
+    description: productDescription,
+    alternates: { canonical: productUrl },
     icons: {
       icon: [{ url: "/icon.png", type: "image/png", sizes: "64x64" }],
       shortcut: "/icon.png",
     },
     openGraph: {
       title,
-      description,
+      description: productDescription,
+      url: productUrl,
       type: "website",
       images: [{ url: new URL("/og.png", origin).toString(), width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description,
+      description: productDescription,
       images: [new URL("/og.png", origin).toString()],
     },
   };
