@@ -1,6 +1,12 @@
 # CenterSeat
 
-CenterSeat finds movie showtimes and compares available theater seats. It returns a short-lived snapshot, exact-seat recommendations, and a checkout handoff. CenterSeat never holds, reserves, or buys tickets.
+> CenterSeat ranks seats together across nearby movie showtimes. A seat recommendation is a snapshot. Only the ticket provider can complete a booking.
+
+## Search and coverage
+
+- [Compare showtimes](https://movies.angl.gg/): Choose a movie, place, dates and ticket count. Confirm availability and the final price with the provider.
+- [Provider capabilities](https://github.com/btuckerc/center-seat#providers): A showtime listing alone cannot confirm seats. Live recommendations require a provider with seat maps.
+- [Agent reference](https://github.com/btuckerc/center-seat/blob/main/docs/agents.md): Authentication, requests and how to refresh a result.
 
 ## Explicit search context
 

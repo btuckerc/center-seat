@@ -1,5 +1,6 @@
 "use client";
 
+import { productDescription } from "../lib/product";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
@@ -385,6 +386,7 @@ export function SearchExperience({
         <section aria-label="Choose a movie" className="lobby">
           <div className="lobby-hero">
             <h1>The best seat, every showtime.</h1>
+            <p>{productDescription}</p>
             <button className="search-pill" onClick={() => openQuery()} type="button">
               <SearchIcon size={22} />
               <span>Search movies</span>
